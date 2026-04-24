@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boutique Pro</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #f5f5f5; }
+    header { background: #111; color: white; padding: 15px; text-align: center; }
+    .container { padding: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+    .product { background: white; padding: 15px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); text-align: center; }
+    .product img { width: 100%; border-radius: 10px; }
+    .product button { background: #000; color: white; border: none; padding: 10px; border-radius: 8px; cursor: pointer; }
+    .product button:hover { opacity: 0.8; }
+    #cart { position: fixed; right: 0; top: 0; width: 300px; height: 100%; background: white; box-shadow: -2px 0 10px rgba(0,0,0,0.2); padding: 20px; overflow-y: auto; }
+    #cart h2 { margin-top: 0; }
+    .cart-item { display: flex; justify-content: space-between; margin-bottom: 10px; }
+    .remove { color: red; cursor: pointer; }
+    #checkout { margin-top: 20px; padding: 10px; width: 100%; background: green; color: white; border: none; border-radius: 8px; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Ma Boutique Pro</h1>
+</header>
+
+<div class="container" id="products"></div>
+
+<div id="cart">
+  <h2>Panier</h2>
+  <div id="cart-items"></div>
+  <p>Total : <span id="total">0</span> €</p>
+  <button id="checkout" onclick="checkout()">Payer</button>
+</div>
+
+<script>
+  const products = [
+    { name: "Sneakers", price: 50, img: "https://via.placeholder.com/200" },
+    { name: "T-shirt", price: 20, img: "https://via.placeholder.com/200" },
+    { name: "Casquette", price: 15, img: "https://via.placeholder.com/200" }
+  ];
+
+  let cart = [];
+
+  function displayProducts() {
+    const container = document.getElementById("products");
+    products.forEach((p, index) => {
+      container.innerHTML += `
+        <div class="product">
+          <img src="${p.img}">
+          <h3>${p.name}</h3>
+          <p>${p.price} €</p>
+          <button onclick="addToCart(${index})">Ajouter</button>
+        </div>
+      `;
+    });
+  }
+
+  function addToCart(index) {
+    cart.push(products[index]);
+    updateCart();
+  }
+
+  function removeFromCart(i) {
+    cart.splice(i, 1);
+    updateCart();
+  }
+
+  function updateCart() {
+    const cartDiv = document.getElementById("cart-items");
+    cartDiv.innerHTML = "";
+    let total = 0;
+
+    cart.forEach((item, i) => {
+      total += item.price;
+      cartDiv.innerHTML += `
+        <div class="cart-item">
+          ${item.name} - ${item.price}€ 
+          <span class="remove" onclick="removeFromCart(${i})">X</span>
+        </div>
+      `;
+    });
+
+    document.getElementById("total").innerText = total;
+  }
+
+  function checkout() {
+    if(cart.length === 0) {
+      alert("Panier vide");
+      return;
+    }
+    alert("Paiement simulé ✅ (ajoute Stripe plus tard)");
+  }
+
+  displayProducts();
+</script>
+
+</body>
+</html>
